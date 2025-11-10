@@ -9,7 +9,6 @@ import { ListItem } from 'components/list-item'
 import { projects } from 'content/projects'
 import { useScroll } from 'hooks/use-scroll'
 import { Layout } from 'layouts/default'
-import { button, useControls } from 'leva'
 import { clamp, mapRange } from 'lib/maths'
 import { useStore } from 'lib/store'
 import dynamic from 'next/dynamic'
@@ -18,9 +17,9 @@ import { useIntersection, useWindowSize } from 'react-use'
 import s from './home.module.scss'
 import { Modal } from 'components/modal'
 
-// const SFDR = dynamic(() => import('icons/sfdr.svg'), { ssr: false })
-const GitHub = dynamic(() => import('icons/github.svg'), { ssr: false })
-const Sponsor = dynamic(() => import('icons/sponsor.svg'), { ssr: false })
+// Simple imports for white SVG icons
+const Instagram = dynamic(() => import('icons/instagram.svg'), { ssr: false })
+const LinkedIn = dynamic(() => import('icons/linkedin.svg'), { ssr: false })
 
 const Parallax = dynamic(
   () => import('components/parallax').then((mod) => mod.Parallax),
@@ -70,38 +69,6 @@ export default function Home() {
 
   const [theme, setTheme] = useState('dark')
   const lenis = useStore(({ lenis }) => lenis)
-
-  useControls(
-    'lenis',
-    () => ({
-      stop: button(() => {
-        lenis.stop()
-      }),
-      start: button(() => {
-        lenis.start()
-      }),
-    }),
-    [lenis]
-  )
-
-  useControls(
-    'scrollTo',
-    () => ({
-      immediate: button(() => {
-        lenis.scrollTo(30000, { immediate: true })
-      }),
-      smoothDuration: button(() => {
-        lenis.scrollTo(30000, { lock: true, duration: 10 })
-      }),
-      smooth: button(() => {
-        lenis.scrollTo(30000)
-      }),
-      forceScrollTo: button(() => {
-        lenis.scrollTo(30000, { force: true })
-      }),
-    }),
-    [lenis]
-  )
 
   useEffect(() => {
     if (!lenis) return
@@ -191,14 +158,6 @@ export default function Home() {
     addThreshold({ id: 'end', value: top })
   }, [lenis?.limit])
 
-  useScroll((e) => {
-    console.log(window.scrollY, e.scroll, e.isScrolling, e.velocity, e.isLocked)
-  })
-
-  useFrame(() => {
-    console.log('frame', window.scrollY, lenis?.scroll, lenis?.isScrolling)
-  }, 1)
-
   const inUseRef = useRef()
 
   const [visible, setIsVisible] = useState(false)
@@ -215,9 +174,8 @@ export default function Home() {
     <Layout
       theme={theme}
       seo={{
-        title: 'Lenis – Get smooth or die trying',
-        description:
-          'A smooth scroll library fresh out of the darkroom.engineering.',
+        title: 'Rajan Bhatta – The space between business and creativity',
+        description: 'Business Strategist, Entrepreneur, and Content Creator based in Kathmandu, Nepal. Transforming challenges into opportunities with a genuine human touch.',
       }}
       className={s.home}
     >
@@ -230,14 +188,13 @@ export default function Home() {
       <section className={s.hero}>
         <div className="layout-grid-inner">
           <Title className={s.title} />
-          {/* <SFDR className={cn(s.icon, introOut && s.show)} /> */}
           <span className={cn(s.sub)}>
             <HeroTextIn introOut={introOut}>
-              <h2 className={cn('h3', s.subtitle)}>Smooth Scroll</h2>
+              <h2 className={cn('h3', s.subtitle)}>Rajan Bhatta</h2>
             </HeroTextIn>
             <HeroTextIn introOut={introOut}>
               <h2 className={cn('p-xs', s.tm)}>
-                <span>©</span> {new Date().getFullYear()} darkroom.engineering
+                <span>©</span> {new Date().getFullYear()} rajanbhatta.com.np
               </h2>
             </HeroTextIn>
           </span>
@@ -263,80 +220,69 @@ export default function Home() {
           </div>
           <h1 className={cn(s.description, 'p-s')}>
             <HeroTextIn introOut={introOut}>
-              <p className="p-s">A smooth scroll library</p>
+              <p className="p-s">It began with a blank canvas</p>
             </HeroTextIn>
             <HeroTextIn introOut={introOut}>
-              <p className="p-s">fresh out of darkroom.engineering</p>
+              <p className="p-s">And a business ledger side by side</p>
             </HeroTextIn>
             <HeroTextIn introOut={introOut}>
-              <p className="p-s">website designed by Studio Freight</p>
+              <p className="p-s">Kathmandu, Nepal</p>
             </HeroTextIn>
           </h1>
           <Button
             className={cn(s.cta, s.documentation, introOut && s.in)}
             arrow
-            icon={<GitHub />}
-            href="https://github.com/darkroomengineering/lenis/blob/main/README.md"
+            icon={<LinkedIn />}
+            href="https://www.linkedin.com/in/rajan-bhatta/"
           >
-            documentation
+            Connect on LinkedIn
           </Button>
           <Button
             className={cn(s.cta, s.sponsor, introOut && s.in)}
             arrow
-            icon={<Sponsor />}
-            href="https://github.com/sponsors/darkroomengineering"
+            icon={<Instagram />}
+            href="https://www.instagram.com/rajendra_bhatta9/"
           >
-            become a sponsor
+            Follow on Instagram
           </Button>
         </div>
       </section>
 
+      {/* Rest of your component remains exactly the same */}
       <section className={s.why} data-lenis-scroll-snap-align="start">
         <div className="layout-grid">
           <h2 className={cn(s.sticky, 'h2')}>
-            <AppearTitle>Why smooth scroll?</AppearTitle>
+            <AppearTitle>The space between</AppearTitle>
           </h2>
           <aside className={s.features} ref={whyRectRef}>
             <div className={s.feature}>
               <p className="p">
-                We’ve heard all the reasons to not use smooth scroll. It feels
-                hacky. It’s inaccessible. It’s not performant. It’s
-                over-engineered. And historically, those were all true. But we
-                like to imagine things as they could be, then build them. So,
-                why should you use smooth scroll?
+                I found myself drawn to the intersection where creative expression meets entrepreneurial vision. 
+                Not one or the other, but the dialogue between them.
               </p>
             </div>
             <div className={s.feature}>
               <h3 className={cn(s.title, 'h4')}>
-                Create more immersive interfaces
+                The artist's eye
               </h3>
               <p className="p">
-                Unlock the creative potential and impact of your web
-                experiences. Smoothing the scroll pulls users into the flow of
-                the experience that feels so substantial that they forget
-                they’re navigating a web page.
+                Seeing possibilities where others see problems. Finding beauty in solutions.
               </p>
             </div>
             <div className={s.feature}>
               <h3 className={cn(s.title, 'h4')}>
-                Normalize all your user inputs
+                The entrepreneur's mind
               </h3>
               <p className="p">
-                Give all your users the same (dope) experience whether they’re
-                using trackpads, mouse wheels, or otherwise. With smooth scroll,
-                you control how silky, heavy, or responsive the experience
-                should be — no matter the input. Magic!
+                Building structures that allow creativity to thrive and sustain itself.
               </p>
             </div>
             <div className={s.feature}>
               <h3 className={cn(s.title, 'h4')}>
-                Make your animations flawless
+                The human connection
               </h3>
               <p className="p">
-                Synchronization with native scroll is not reliable. Those jumps
-                and delays with scroll-linked animations are caused by
-                multi-threading, where modern browsers run animations/effects
-                asynchronously with the scroll. Smooth scroll fixes this.
+                Remembering that every business transaction is a human interaction first.
               </p>
             </div>
           </aside>
@@ -347,30 +293,14 @@ export default function Home() {
           <div className={s.highlight} data-lenis-scroll-snap-align="start">
             <Parallax speed={-0.5}>
               <p className="h2">
-                <AppearTitle>Rethinking smooth scroll</AppearTitle>
+                <AppearTitle>Building bridges</AppearTitle>
               </p>
             </Parallax>
           </div>
           <div className={s.comparison}>
             <Parallax speed={0.5}>
               <p className="p">
-                We have to give props to libraries like{' '}
-                <Link
-                  className="contrast semi-bold"
-                  href="https://github.com/locomotivemtl/locomotive-scroll"
-                >
-                  Locomotive Scroll
-                </Link>{' '}
-                and{' '}
-                <Link
-                  className="contrast semi-bold"
-                  href="https://greensock.com/docs/v3/Plugins/ScrollSmoother"
-                >
-                  GSAP ScrollSmoother
-                </Link>
-                . They’re well built and well documented – and we’ve used them a
-                lot. But they still have issues that keep them from being
-                bulletproof.
+                From Nepal to Malaysia, healthcare to advertising. Each venture taught me that the most interesting solutions live in the spaces between disciplines.
               </p>
             </Parallax>
           </div>
@@ -380,27 +310,27 @@ export default function Home() {
             <Card
               className={s.card}
               number="01"
-              text="Loss of performance budget due to using CSS transforms"
+              text="Where art informs strategy"
             />
             <Card
               className={s.card}
               number="02"
-              text="Inaccessibility from no page search support and native scrollbar"
+              text="Where business enables creativity"
             />
             <Card
               className={s.card}
               number="03"
-              text="Non-negligible import costs (12.1kb - 24.34kb gzipped)"
+              text="Where local roots meet global vision"
             />
             <Card
               className={s.card}
               number="04"
-              text="Limited animation systems for complex, scroll-based animations"
+              text="Where content builds connection"
             />
             <Card
               className={s.card}
               number="05"
-              text="Erasing native APIs like Intersection-Observer, CSS Sticky, etc."
+              text="Where learning never stops"
             />
           </HorizontalSlides>
         </div>
@@ -415,11 +345,11 @@ export default function Home() {
         <div className={s.inner}>
           <div className={s.zoom}>
             <h2 className={cn(s.first, 'h1 vh')}>
-              so we built <br />
-              <span className="contrast">web scrolling</span>
+              This journey taught me <br />
+              <span className="contrast">the most valuable work</span>
             </h2>
             <h2 className={cn(s.enter, 'h3 vh')}>
-              Enter <br /> Lenis
+              Enter <br /> Mission
             </h2>
             <h2 className={cn(s.second, 'h1 vh')}>As it should be</h2>
           </div>
@@ -429,16 +359,8 @@ export default function Home() {
         <div className={s.inner}>
           <div className={cn('layout-block', s.intro)}>
             <p className="p-l">
-              Lenis is an{' '}
-              <Link
-                className="contrast semi-bold"
-                href="https://github.com/darkroomengineering/lenis"
-              >
-                open-source library
-              </Link>{' '}
-              built to standardize scroll experiences and sauce up websites with
-              butter-smooth navigation, all while using the platform and keeping
-              it accessible.
+              Today, I continue exploring this space—helping businesses find their creative voice, 
+              and helping artists build sustainable practices. The conversation continues.
             </p>
           </div>
         </div>
@@ -457,10 +379,9 @@ export default function Home() {
           <aside className={s.title}>
             <p className="h3">
               <AppearTitle>
-                <span>Lenis</span>
-
+                <span>Ongoing</span>
                 <br />
-                <span className="grey">in use</span>
+                <span className="grey">explorations</span>
               </AppearTitle>
             </p>
           </aside>
@@ -487,6 +408,6 @@ export async function getStaticProps() {
   return {
     props: {
       id: 'home',
-    }, // will be passed to the page component as props
+    },
   }
 }

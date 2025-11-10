@@ -13,7 +13,7 @@ import 'styles/global.scss'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
-  ScrollTrigger.defaults({ markers: process.env.NODE_ENV === 'development' })
+  ScrollTrigger.defaults({ markers: false })
 
   // merge rafs
   gsap.ticker.lagSmoothing(0)
@@ -23,23 +23,21 @@ if (typeof window !== 'undefined') {
   }, 0)
 }
 
-const Stats = dynamic(
-  () => import('components/stats').then(({ Stats }) => Stats),
-  { ssr: false }
-)
+// Remove these dynamic imports since we're not using them anymore
+// const Stats = dynamic(
+//   () => import('components/stats').then(({ Stats }) => Stats),
+//   { ssr: false }
+// )
 
-const GridDebugger = dynamic(
-  () =>
-    import('components/grid-debugger').then(({ GridDebugger }) => GridDebugger),
-  { ssr: false }
-)
-
-const Leva = dynamic(() => import('leva').then(({ Leva }) => Leva), {
-  ssr: false,
-})
+// const GridDebugger = dynamic(
+//   () =>
+//     import('components/grid-debugger').then(({ GridDebugger }) => GridDebugger),
+//   { ssr: false }
+// )
 
 function MyApp({ Component, pageProps }) {
-  const debug = useDebug()
+  // Remove debug since we're not using it anymore
+  // const debug = useDebug()
   const lenis = useStore(({ lenis }) => lenis)
 
   useScroll(ScrollTrigger.update)
@@ -55,17 +53,17 @@ function MyApp({ Component, pageProps }) {
     window.history.scrollRestoration = 'manual'
   }, [])
 
-  ScrollTrigger.defaults({ markers: process.env.NODE_ENV === 'development' })
+  ScrollTrigger.defaults({ markers: false })
 
   return (
     <>
-      <Leva hidden={!debug} />
-      {debug && (
+      {/* Remove the debug section completely */}
+      {/* {debug && (
         <>
           <GridDebugger />
           <Stats />
         </>
-      )}
+      )} */}
 
       {/* Google Tag Manager - Global base code */}
       {process.env.NODE_ENV !== 'development' && (

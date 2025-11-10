@@ -16,25 +16,24 @@ const AppearTitle = dynamic(
 import s from './feature-cards.module.scss'
 
 const cards = [
-  { text: 'Run scroll in the main thread' },
-
+  { text: 'The Artist\'s Eye' },
   {
     text: (
       <>
-        Lightweight <br /> (under 4kb)
+        The Entrepreneur's <br /> Mind
       </>
     ),
   },
-  { text: `Made for ${new Date().getFullYear()}+` },
-  { text: 'Bring your own animation library' },
+  { text: 'Human Connection First' },
+  { text: 'Business Meets Creativity' },
   {
-    text: <>CONTROL THE SCROLL EASING DURATION</>,
+    text: 'LOCAL ROOTS, GLOBAL VISION',
   },
-  { text: 'Use any element as scroller' },
-  { text: 'Enjoy horizontal + vertical support' },
-  { text: 'Feel free to use “position: sticky” again' },
+  { text: 'Content That Connects' },
+  { text: 'Strategic Innovation' },
+  { text: 'Continuous Learning' },
   {
-    text: 'touch support',
+    text: 'Building Bridges',
   },
 ]
 
@@ -73,9 +72,9 @@ export const FeatureCards = () => {
         <aside className={s.title}>
           <p className="h3">
             <AppearTitle>
-              Lenis brings
+              The space between
               <br />
-              <span className="grey">the heat</span>
+              <span className="grey">comes alive</span>
             </AppearTitle>
           </p>
         </aside>

@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { useStore } from 'lib/store'
 
-const GitHub = dynamic(() => import('icons/sponsor.svg'), { ssr: false })
+const Instagram = dynamic(() => import('icons/instagramb.svg'), { ssr: false })
 
 export function Modal() {
   const [active, setActive] = useState(false)
@@ -43,25 +43,24 @@ export function Modal() {
         <button className={s.close} onClick={() => setActive(false)}></button>
         <div className={cn(s.text, 'p')}>
           <p>
-            Lenis is a 100% free and open-source project, built to enhance web
-            experiences. 🚀
+            Enjoying the experience?
             <br />
-            But maintaining and improving Lenis takes time and resources.
+            Follow along for more creative work and updates.
           </p>
           <br />
           <p>
-            If you use Lenis and want to support its development, consider
-            becoming a sponsor! 💙
-            <br />A huge thank you to everyone who helps keep Lenis alive! 🙌
+            Join me on Instagram to see behind the scenes
+            <br />
+            and new projects as they happen.
           </p>
         </div>
         <Button
           className={cn(s.cta)}
           arrow
-          icon={<GitHub />}
-          href="https://github.com/sponsors/darkroomengineering"
+          icon={<Instagram />}
+          href="https://www.instagram.com/rajendra_bhatta9/"
         >
-          become a sponsor
+          follow on instagram
         </Button>
       </div>
     </div>

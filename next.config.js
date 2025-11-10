@@ -16,6 +16,7 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 const nextConfig = {
   reactStrictMode: true,
+  output: 'export', // ← ADDED THIS LINE FOR STATIC EXPORT
   experimental: {
     optimizeCss: true,
     legacyBrowsers: false,

@@ -28,6 +28,9 @@
   }
 }
 
+/* ONLY ADD THIS ONE LINE FOR SVG ICONS - NOTHING ELSE */
+.cta svg { color: inherit; }
+
 $delay-intro-bottom: 150ms;
 $delay-intro-top: 450ms;
 $intro-duration: 2050ms;
@@ -339,9 +342,6 @@ $intro-duration: 2050ms;
     .card {
       @include desktop {
         &:first-child {
-          // margin-left: var(--layout-margin);
-          // margin-left: 100vw;
-          // margin-left: calc((var(--layout-columns-gap) * 4) + columns(5));
           margin-left: calc(
             columns(6) + var(--layout-margin) + var(--layout-columns-gap)
           );
@@ -426,7 +426,6 @@ $intro-duration: 2050ms;
     transform-origin: 50% calc(50% - (var(--progress1) * 27%));
     opacity: calc(var(--progress1) * 2);
     text-align: center;
-    // will-change: transform;
 
     @include desktop {
       transform: translate(-50%, -50%) scale(calc((var(--progress1) * 8.5)));
@@ -478,7 +477,6 @@ $intro-duration: 2050ms;
 
 .in-use {
   padding-bottom: mobile-vw(160px);
-  // background-color: var(--theme-primary);
   color: var(--theme-secondary);
 
   @include desktop {

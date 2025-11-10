@@ -1,85 +1,79 @@
 import cn from 'clsx'
 import { Button } from 'components/button'
 import { Link } from 'components/link'
-import dynamic from 'next/dynamic'
 import s from './footer.module.scss'
-
-const GitHub = dynamic(() => import('icons/github.svg'), { ssr: false })
 
 export const Footer = () => {
   return (
     <footer className={cn('theme-light', s.footer)}>
       <div className={cn(s.top, 'layout-grid hide-on-mobile')}>
         <p className={cn(s['first-line'], 'h1')}>
-          Lenis is <br />
-          <span className="contrast">Open source</span>
+          The conversation <br />
+          <span className="contrast">continues</span>
         </p>
-        {/* <div className={s['shameless-plug']}>
-          <p className="h4">Studio Freight</p>
+        <div className={s['shameless-plug']}>
+          <p className="h4">Rajan Bhatta</p>
           <p className="p-s">
-            An independent creative <br /> studio built on principle
+            Transforming challenges into opportunities <br /> with a human touch
           </p>
-        </div> */}
+        </div>
         <p className={cn(s['last-line'], 'h1')}>
-          & open to <span className="hide-on-desktop">&nbsp;</span> features{' '}
-          <br /> and sponsors
+          & open to <span className="hide-on-desktop">&nbsp;</span> new <br /> collaborations
         </p>
         <Button
           className={s.cta}
           arrow
-          icon={<GitHub />}
-          href="https://github.com/sponsors/darkroomengineering"
+          href="https://www.linkedin.com/in/rajan-bhatta/"
         >
-          Let's build together
+          Let's connect
         </Button>
       </div>
       <div className={cn(s.top, 'layout-block hide-on-desktop')}>
-        {/* <div className={s['shameless-plug']}>
-          <p className="h4">Studio Freight</p>
+        <div className={s['shameless-plug']}>
+          <p className="h4">Rajan Bhatta</p>
           <p className="p-s">
-            An independent creative <br /> studio built on principle
+            Transforming challenges into opportunities <br /> with a human touch
           </p>
-        </div> */}
+        </div>
         <p className={cn(s['first-line'], 'h1')}>
-          Lenis is <br />
-          <span className="contrast">Open source</span>
-          <br /> & open to <br /> features and sponsors
+          The conversation <br />
+          <span className="contrast">continues</span>
+          <br /> & open to <br /> new collaborations
         </p>
       </div>
       <div className={s.bottom}>
         <div className={s.links}>
           <Link
             className={cn(s.link, 'p-xs')}
-            href="https://twitter.com/darkroomdevs"
+            href="https://www.linkedin.com/in/rajan-bhatta/"
           >
-            Twitter
+            LinkedIn
           </Link>
           <Link
             className={cn(s.link, 'p-xs')}
-            href="https://github.com/darkroomengineering"
+            href="https://www.instagram.com/rajendra_bhatta9/"
           >
-            GitHub
+            Instagram
           </Link>
           <Link
             className={cn(s.link, 'p-xs')}
-            href="https://darkroom.engineering/"
+            href="mailto:hi@rajanbhatta.com.np"
           >
-            Website
+            Email
           </Link>
-          <Link className={cn(s.link, 'p-xs')} href="https://studiofreight.com">
-            Designed by Studio Freight
+          <Link className={cn(s.link, 'p-xs')} href="#">
+            Kathmandu, Nepal
           </Link>
         </div>
         <p className={cn('p-xs', s.tm)}>
-          <span>©</span> {new Date().getFullYear()} darkroom.engineering
+          <span>©</span> {new Date().getFullYear()} rajanbhatta.com.np
         </p>
         <Button
           className={cn(s.cta, 'hide-on-desktop')}
           arrow
-          icon={<GitHub />}
-          href="https://github.com/sponsors/darkroomengineering"
+          href="https://www.linkedin.com/in/rajan-bhatta/"
         >
-          Let's build together
+          Let's connect
         </Button>
       </div>
     </footer>

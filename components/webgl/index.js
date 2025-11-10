@@ -2,7 +2,6 @@ import { Float, useGLTF } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useFrame as useRaf } from '@darkroom.engineering/hamo'
 import { useScroll } from 'hooks/use-scroll'
-import { button, useControls } from 'leva'
 import { mapRange } from 'lib/maths'
 import { useStore } from 'lib/store'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
@@ -89,9 +88,7 @@ function Particles({
         value: 0,
       },
       uColor: {
-        // value: new Color('rgb(255, 152, 162)'),
         value: new Color('rgb(255, 207, 206)'),
-        // value: new Color('rgb(255, 236, 234)'),
       },
       uScroll: {
         value: 0,
@@ -234,8 +231,6 @@ const steps = [
   },
 ]
 
-// const thresholds = [0, 1000, 2000, 3000, 4000, 5000]
-
 const material = new MeshPhysicalMaterial({
   color: new Color('#FF98A2'),
   metalness: 1,
@@ -249,99 +244,22 @@ export function Arm() {
   const { scene: arm2 } = useGLTF('/models/arm2.glb')
   const [type, setType] = useState(1)
 
-  const [{ color, roughness, metalness, wireframe }, setMaterial] = useControls(
-    () => ({
-      color: '#b0b0b0',
-      roughness: {
-        min: 0,
-        value: 0.4,
-        max: 1,
-      },
-      metalness: {
-        min: 0,
-        value: 1,
-        max: 1,
-      },
-      wireframe: false,
-    }),
-    []
-  )
+  const [color, setColor] = useState('#b0b0b0')
+  const [roughness, setRoughness] = useState(0.4)
+  const [metalness, setMetalness] = useState(1)
+  const [wireframe, setWireframe] = useState(false)
 
-  const [
-    {
-      lightsColor,
-      light1,
-      light2,
-      light1Intensity,
-      light2Intensity,
-      ambientColor,
-    },
-    setLights,
-  ] = useControls(
-    'lights',
-    () => ({
-      light1: {
-        step: 1,
-        value: [-200, 150, 50],
-      },
-      light2: {
-        step: 1,
-        value: [300, -100, 150],
-      },
-      // light1Intensity: {
-      //   min: 0,
-      //   value: 0.4,
-      //   max: 1,
-      // },
-      // light2Intensity: {
-      //   min: 0,
-      //   value: 0.69,
-      //   max: 1,
-      // },
-      light1Intensity: {
-        min: 0,
-        value: 1,
-        max: 1,
-      },
-      light2Intensity: {
-        min: 0,
-        value: 1,
-        max: 1,
-      },
-      lightsColor: '#FF98A2',
-      ambientColor: '#0E0E0E',
-    }),
-    []
-  )
+  const [light1, setLight1] = useState([-200, 150, 50])
+  const [light2, setLight2] = useState([300, -100, 150])
+  const [light1Intensity, setLight1Intensity] = useState(1)
+  const [light2Intensity, setLight2Intensity] = useState(1)
+  const [lightsColor, setLightsColor] = useState('#FF98A2')
+  const [ambientColor, setAmbientColor] = useState('#0E0E0E')
 
-  const [{ custom, scale, position, rotation }] = useControls('model', () => ({
-    custom: false,
-    scale: {
-      min: 0,
-      value: 0.05,
-      max: 0.06,
-      step: 0.001,
-    },
-    position: { value: [0, 0, 0] },
-    rotation: { step: 1, min: -360, value: [0, 0, 0], max: 360 },
-  }))
-
-  useControls(
-    'model',
-    () => ({
-      export: button(() => {
-        alert(
-          JSON.stringify({
-            scale: scale.toFixed(3),
-            position,
-            rotation,
-            type,
-          })
-        )
-      }),
-    }),
-    [scale, position, rotation, type]
-  )
+  const [custom, setCustom] = useState(false)
+  const [scale, setScale] = useState(0.05)
+  const [position, setPosition] = useState([0, 0, 0])
+  const [rotation, setRotation] = useState([0, 0, 0])
 
   useEffect(() => {
     material.color = new Color(color)
@@ -379,29 +297,21 @@ export function Arm() {
 
   useEffect(() => {
     if (step === 0) {
-      setLights({
-        light1Intensity: 0.35,
-        light2Intensity: 0.15,
-        lightsColor: '#FF98A2',
-        ambientColor: '#FF98A2',
-      })
-      setMaterial({
-        color: '#b0b0b0',
-        roughness: 0.4,
-        metalness: 1,
-      })
+      setLight1Intensity(0.35)
+      setLight2Intensity(0.15)
+      setLightsColor('#FF98A2')
+      setAmbientColor('#FF98A2')
+      setColor('#b0b0b0')
+      setRoughness(0.4)
+      setMetalness(1)
     } else {
-      setLights({
-        light1Intensity: 1,
-        light2Intensity: 1,
-        lightsColor: '#efefef',
-        ambientColor: '#b0B0B0',
-      })
-      setMaterial({
-        color: '#efefef',
-        roughness: 0.4,
-        metalness: 0.6,
-      })
+      setLight1Intensity(1)
+      setLight2Intensity(1)
+      setLightsColor('#efefef')
+      setAmbientColor('#b0B0B0')
+      setColor('#efefef')
+      setRoughness(0.4)
+      setMetalness(0.6)
     }
   }, [step])
 
@@ -436,8 +346,6 @@ export function Arm() {
     const from = steps[current]
     const to = steps[current + 1]
 
-    // return
-
     if (parent.current) {
       parent.current.visible = from?.type === to?.type
     }
@@ -465,54 +373,23 @@ export function Arm() {
     parent.current.rotation.copy(_rotation)
 
     setType(to.type)
-    // const target = new Quaternion().setFromEuler(rotation)
-    // parent.current.quaternion.rotateTowards(target, 16)
   })
-
-  // const light1 = useRef()
-
-  // useHelper(light1, DirectionalLightHelper, 'green')
-
-  // const [target, setTarget] = useState()
 
   return (
     <>
       <ambientLight args={[new Color(ambientColor)]} />
       <group position={light1}>
-        {/* <mesh scale={25}>
-          <boxGeometry />
-          <meshBasicMaterial color={'red'} />
-        </mesh> */}
         <directionalLight args={[new Color(lightsColor), light1Intensity]} />
       </group>
       <group position={light2}>
-        {/* <mesh scale={25}>
-          <boxGeometry />
-          <meshBasicMaterial color={'red'} />
-        </mesh> */}
         <directionalLight args={[new Color(lightsColor), light2Intensity]} />
       </group>
       <Float floatIntensity={custom ? 0 : 1} rotationIntensity={custom ? 0 : 1}>
-        <group
-          ref={parent}
-          // position={[viewport.width * 0.155, viewport.height * -0.6, 0]}
-          // scale={viewport.height * 0.023}
-          // rotation={[
-          //   MathUtils.degToRad(125),
-          //   MathUtils.degToRad(-57),
-          //   MathUtils.degToRad(140),
-          // ]}
-        >
-          {/* <TransformControls mode="rotate"> */}
+        <group ref={parent}>
           {type === 1 && <primitive object={arm1} scale={[1, 1, 1]} />}
           {type === 2 && <primitive object={arm2} scale={[1, 1, 1]} />}
-          {/* </TransformControls> */}
         </group>
       </Float>
-      {/* {target && (
-        <TransformControls mode="translate" object={target} makeDefault />
-      )} */}
-      {/* <OrbitControls makeDefault /> */}
     </>
   )
 }
@@ -522,7 +399,6 @@ function Content() {
 
   return (
     <>
-      {/* <OrbitControls makeDefault /> */}
       <Particles
         width={viewport.width}
         height={viewport.height}
@@ -531,7 +407,6 @@ function Content() {
         scale={500}
         size={150}
       />
-
       <Arm />
     </>
   )
@@ -543,8 +418,6 @@ export function WebGL({ render = true }) {
       gl={{
         powerPreference: 'high-performance',
         antialias: true,
-        // stencil: false,
-        // depth: false,
         alpha: true,
       }}
       dpr={[1, 2]}

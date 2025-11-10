@@ -1,57 +1,35 @@
+// projects-data.js
 export const projects = [
-  // {
-  //   title: 'Deso',
-  //   source: 'Studio Freight',
-  //   href: 'https://deso.com',
-  // },
-  // {
-  //   title: 'Sculpting Harmony',
-  //   source: 'Resn',
-  //   href: 'https://gehry.getty.edu/',
-  // },
-  // {
-  //   title: 'Superpower',
-  //   source: '',
-  //   href: 'https://superpower.com/',
-  // },
-  // {
-  //   title: 'Daylight Computer',
-  //   source: 'Basement Studio',
-  //   href: 'https://daylightcomputer.com/',
-  // },
-  // {
-  //   title: 'Lifeworld by Olafur Eliasson',
-  //   source: '',
-  //   href: 'https://lifeworld.wetransfer.com/',
-  // },
   {
-    title: 'Ibicash',
-    source: 'darkroom.engineering',
-    href: 'https://ibi.cash',
+    title: 'The Integration Engine',
+    source: 'Tech Ventures · Present',
   },
   {
-    title: 'Grand Theft Auto VI',
-    source: 'Rockstar Games',
-    href: 'https://www.rockstargames.com/VI',
+    title: 'The Strategy Forge',
+    source: 'Business Architecture · 2021-2025',
   },
   {
-    title: 'Sculpting Harmony',
-    source: 'Resn',
-    href: 'https://gehry.getty.edu/',
+    title: 'The Brand Catalyst',
+    source: 'Advertising Innovation · 2020-2024',
   },
   {
-    title: 'Microsoft Design',
-    source: 'Microsoft',
-    href: 'https://microsoft.design/',
+    title: 'The Global Connector',
+    source: 'International Talent · 2022-2023',
   },
   {
-    title: 'Deso',
-    source: 'Studio Freight',
-    href: 'https://deso.com',
+    title: 'The Wellness Architect',
+    source: 'Healthcare Solutions · 2020-2022',
   },
   {
-    title: 'Shopify Supply',
-    source: 'Shopify',
-    href: 'https://shopify.supply/',
+    title: 'The Digital Narrator',
+    source: 'Content Ecosystem · Ongoing',
+  },
+  {
+    title: 'The Brand Alchemist',
+    source: 'Business Transformations',
+  },
+  {
+    title: 'The Visual Storyteller',
+    source: 'Creative Expressions',
   },
 ]
