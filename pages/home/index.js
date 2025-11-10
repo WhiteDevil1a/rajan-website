@@ -174,8 +174,8 @@ export default function Home() {
     <Layout
       theme={theme}
       seo={{
-        title: 'Rajan Bhatta – The space between business and creativity',
-        description: 'Business Strategist, Entrepreneur, and Content Creator based in Kathmandu, Nepal. Transforming challenges into opportunities with a genuine human touch.',
+        title: 'Rajan Bhatta',
+        description: 'Business Strategist, Entrepreneur, and Content Creator. Transforming challenges into opportunities with a genuine human touch.',
       }}
       className={s.home}
     >
@@ -226,7 +226,7 @@ export default function Home() {
               <p className="p-s">And a business ledger side by side</p>
             </HeroTextIn>
             <HeroTextIn introOut={introOut}>
-              <p className="p-s">Kathmandu, Nepal</p>
+              <p className="p-s">& a spark that started it all</p>
             </HeroTextIn>
           </h1>
           <Button
@@ -300,7 +300,7 @@ export default function Home() {
           <div className={s.comparison}>
             <Parallax speed={0.5}>
               <p className="p">
-                From Nepal to Malaysia, healthcare to advertising. Each venture taught me that the most interesting solutions live in the spaces between disciplines.
+                From Nepal to beyond, healthcare to advertising. Each venture taught me that the most interesting solutions live in the spaces between disciplines.
               </p>
             </Parallax>
           </div>
